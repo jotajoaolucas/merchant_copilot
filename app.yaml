@@ -1,0 +1,19 @@
+# Configuração do Databricks App — fica na RAIZ do projeto (mesmo nível de
+# app/ e src/), não dentro da pasta app/. É esse posicionamento que garante
+# que o deploy envie os dois diretórios juntos, e que o comando abaixo
+# encontre app/app.py corretamente a partir da raiz.
+#
+# ATENÇÃO: valide a sintaxe exata (principalmente a seção `env`) contra a
+# versão do Databricks Apps do seu workspace antes do primeiro deploy — este
+# recurso evoluiu recentemente e pode haver pequenas diferenças de formato.
+
+command: ["python", "app/app.py"]
+
+env:
+  - name: "DATABRICKS_HOST"
+    value: "https://dbc-4e763e6a-900e.cloud.databricks.com"
+  - name: "DATABRICKS_TOKEN"
+    valueFrom: "db-token"
+  - name: "DATABRICKS_SQL_HTTP_PATH"
+    value: "/sql/1.0/warehouses/d78addf711d17a2a"
+
